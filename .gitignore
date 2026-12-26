@@ -1,0 +1,17 @@
+# Never commit local credentials, deployment linkage, or generated artifacts
+.env
+.env.*
+!.env.example
+.vercel/
+*.pem
+*.key
+*.p12
+*credentials*.json
+*service-account*.json
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+*.log
+*.dump

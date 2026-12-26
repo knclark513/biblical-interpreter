@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblical Interpreter · Christ-Centered Hermeneutics</title>
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #fdf8f0;
+      --parchment: #f5ead8;
+      --brown-dark: #2c1810;
+      --brown-mid: #5c3d2e;
+      --brown-light: #8b6343;
+      --text: #1a0f0a;
+      --text-light: #5c4033;
+      --border: #d4b896;
+      --shadow: rgba(44, 24, 16, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--brown-dark);
+      color: var(--gold-light);
+      text-align: center;
+      padding: 2.5rem 1rem 2rem;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    header .cross {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      opacity: 0.9;
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.75;
+      font-style: italic;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* ── Main ── */
+    main {
+      flex: 1;
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+
+    /* ── Ask panel ── */
+    .ask-panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem;
+      box-shadow: 0 2px 12px var(--shadow);
+      margin-bottom: 2rem;
+    }
+
+    .ask-panel label {
+      display: block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brown-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .ask-panel textarea {
+      width: 100%;
+      min-height: 100px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      font-family: 'Georgia', serif;
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--cream);
+      resize: vertical;
+      transition: border-color 0.2s;
+      line-height: 1.5;
+    }
+
+    .ask-panel textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: white;
+    }
+
+    .ask-panel textarea::placeholder {
+      color: #b09070;
+      font-style: italic;
+    }
+
+    .ask-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1rem;
+      gap: 1rem;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      font-style: italic;
+      flex: 1;
+    }
+
+    button#askBtn {
+      background: var(--brown-dark);
+      color: var(--gold-light);
+      border: none;
+      border-radius: 6px;
+      padding: 0.7rem 1.75rem;
+      font-family: 'Georgia', serif;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    button#askBtn:hover { background: var(--brown-mid); }
+    button#askBtn:active { transform: scale(0.98); }
+    button#askBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── Loading ── */
+    #loading {
+      display: none;
+      text-align: center;
+      padding: 2.5rem;
+      color: var(--brown-light);
+    }
+
+    #loading .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #loading p { font-style: italic; font-size: 0.95rem; }
+
+    /* ── Response ── */
+    #response {
+      display: none;
+    }
+
+    .response-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px var(--shadow);
+    }
+
+    .response-header {
+      background: var(--parchment);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .response-header .question-echo {
+      font-style: italic;
+      color: var(--brown-mid);
+      font-size: 0.95rem;
+      flex: 1;
+    }
+
+    .love-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--brown-dark);
+      color: var(--gold-light);
+      border-radius: 20px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .love-badge .heart { font-size: 0.9rem; }
+
+    .response-body {
+      padding: 1.75rem;
+      line-height: 1.8;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .response-body p {
+      margin-bottom: 1.1rem;
+    }
+
+    .response-body p:last-child { margin-bottom: 0; }
+
+    /* Scripture references get a subtle highlight */
+    .scripture {
+      display: inline;
+      font-style: italic;
+      color: var(--brown-mid);
+    }
+
+    .response-footer {
+      border-top: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--cream);
+    }
+
+    .patterns-used {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    .ask-again-btn {
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 0.4rem 1rem;
+      font-family: 'Georgia', serif;
+      font-size: 0.88rem;
+      color: var(--brown-mid);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .ask-again-btn:hover {
+      border-color: var(--gold);
+      color: var(--brown-dark);
+    }
+
+    /* ── Error ── */
+    #error {
+      display: none;
+      background: #fff5f5;
+      border: 1px solid #f5c6c6;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      color: #8b2020;
+      font-size: 0.95rem;
+    }
+
+    /* ── Examples ── */
+    .examples {
+      margin-top: 2.5rem;
+    }
+
+    .examples h3 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--brown-light);
+      margin-bottom: 0.85rem;
+    }
+
+    .example-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.4rem 1rem;
+      font-size: 0.85rem;
+      color: var(--brown-mid);
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: 'Georgia', serif;
+      font-style: italic;
+    }
+
+    .pill:hover {
+      background: var(--brown-dark);
+      color: var(--gold-light);
+      border-color: var(--brown-dark);
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      border-top: 1px solid var(--border);
+      font-style: italic;
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 520px) {
+      .ask-row { flex-direction: column; align-items: stretch; }
+      button#askBtn { width: 100%; }
+      .response-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="cross">✝</div>
+  <h1>Biblical Interpreter</h1>
+  <p>Christ-centered interpretation · Love as the lens · Every passage reveals God's redemptive heart</p>
+</header>
+
+<main>
+
+  <!-- Ask Panel -->
+  <div class="ask-panel">
+    <label for="question">Ask a biblical question</label>
+    <textarea
+      id="question"
+      placeholder="e.g. What does the story of Jonah reveal about God's love? What is the spiritual meaning of circumcision? How does the Red Sea crossing point to Christ?"
+    ></textarea>
+    <div class="ask-row">
+      <span class="hint">Answers are interpreted through Karl Clark's Christ-centered hermeneutic</span>
+      <button id="askBtn" onclick="askQuestion()">Interpret →</button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>Searching the patterns of Scripture…</p>
+  </div>
+
+  <!-- Error -->
+  <div id="error"></div>
+
+  <!-- Response -->
+  <div id="response">
+    <div class="response-card">
+      <div class="response-header">
+        <span class="question-echo" id="questionEcho"></span>
+        <span class="love-badge">
+          <span class="heart">♡</span>
+          <span id="loveScore">—</span>
+        </span>
+      </div>
+      <div class="response-body" id="interpretationText"></div>
+      <div class="response-footer">
+        <span class="patterns-used" id="patternsUsed"></span>
+        <button class="ask-again-btn" onclick="askAnother()">Ask another →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example questions -->
+  <div class="examples" id="examplesSection">
+    <h3>Example questions</h3>
+    <div class="example-pills">
+      <span class="pill" onclick="fillQuestion(this)">What does the Red Sea crossing reveal about baptism?</span>
+      <span class="pill" onclick="fillQuestion(this)">Why did God command the destruction of the Canaanites?</span>
+      <span class="pill" onclick="fillQuestion(this)">What is the spiritual meaning of circumcision?</span>
+      <span class="pill" onclick="fillQuestion(this)">What does the Sabbath reveal about rest in Christ?</span>
+      <span class="pill" onclick="fillQuestion(this)">How does the story of Jonah point to Christ's death?</span>
+      <span class="pill" onclick="fillQuestion(this)">What does marriage reveal about Christ and the Church?</span>
+      <span class="pill" onclick="fillQuestion(this)">Why does God allow suffering and pain?</span>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Interpretations use RAG pattern retrieval + constitutional validation · Built on Karl Clark's Christ-centered hermeneutic
+</footer>
+
+<script>
+  const API = 'https://biblical-ai-agent-yoqzm2r6ya-uc.a.run.app';
+
+  function fillQuestion(el) {
+    document.getElementById('question').value = el.textContent;
+    document.getElementById('question').focus();
+  }
+
+  function askAnother() {
+    document.getElementById('response').style.display = 'none';
+    document.getElementById('error').style.display = 'none';
+    document.getElementById('examplesSection').style.display = 'block';
+    document.getElementById('question').value = '';
+    document.getElementById('question').focus();
+  }
+
+  async function askQuestion() {
+    const q = document.getElementById('question').value.trim();
+    if (!q) {
+      document.getElementById('question').focus();
+      return;
+    }
+
+    // Show loading
+    document.getElementById('loading').style.display = 'block';
+    document.getElementById('response').style.display = 'none';
+    document.getElementById('error').style.display = 'none';
+    document.getElementById('examplesSection').style.display = 'none';
+    document.getElementById('askBtn').disabled = true;
+
+    try {
+      const res = await fetch(`${API}/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: q, user_name: 'guest' })
+      });
+
+      if (!res.ok) {
+        const err = await res.text();
+        throw new Error(`Server error ${res.status}: ${err}`);
+      }
+
+      const data = await res.json();
+
+      // Populate response
+      document.getElementById('questionEcho').textContent = '"' + q + '"';
+
+      const loveScore = data.love_score ?? '—';
+      document.getElementById('loveScore').textContent =
+        loveScore !== '—' ? `Love Score ${loveScore}/10` : 'Validated';
+
+      // Format interpretation — split on double newlines for paragraphs
+      const raw = data.interpretation || data.response || 'No interpretation returned.';
+      const html = raw
+        .split(/\n\n+/)
+        .map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`)
+        .join('');
+      document.getElementById('interpretationText').innerHTML = html;
+
+      // Patterns used — each item is {pattern_name, similarity, distance}
+      const patterns = data.patterns_used || [];
+      const patternNames = patterns.map(p => p.pattern_name || p);
+      document.getElementById('patternsUsed').textContent =
+        patternNames.length > 0
+          ? `Patterns: ${patternNames.slice(0, 3).join(' · ')}${patternNames.length > 3 ? '…' : ''}`
+          : 'Christ-centered interpretation';
+
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('response').style.display = 'block';
+
+    } catch (err) {
+      document.getElementById('loading').style.display = 'none';
+      const errorEl = document.getElementById('error');
+      errorEl.style.display = 'block';
+      errorEl.textContent = `Something went wrong: ${err.message}. Please try again.`;
+      document.getElementById('examplesSection').style.display = 'block';
+    } finally {
+      document.getElementById('askBtn').disabled = false;
+    }
+  }
+
+  // Enter key submits (Shift+Enter for newline)
+  document.getElementById('question').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      askQuestion();
+    }
+  });
+</script>
+
+</body>
+</html>

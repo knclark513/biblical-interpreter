@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Copy requirements and install
+COPY requirements_production.txt .
+RUN pip install --no-cache-dir -r requirements_production.txt
+
+# Copy the test API (no database needed)
+COPY api_test.py .
+
+# Expose port
+EXPOSE 8080
+
+# Run the test API
+CMD ["python", "api_test.py"]

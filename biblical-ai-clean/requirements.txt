@@ -1,0 +1,15 @@
+# Biblical AI Agent - Clean Start
+# Python Dependencies
+
+# Database
+psycopg2-binary>=2.9.9
+
+# AI APIs
+anthropic>=0.40.0
+openai>=1.54.0
+
+# Utilities
+python-dotenv>=1.0.0
+
+# Optional for development
+ipython>=8.18.0

@@ -1,0 +1,594 @@
+{
+  "publication_date": "2026-12-26",
+  "owner": "Karl Clark (knclark513)",
+  "purpose": "Public baseline of Biblical Interpreter and theological governing documents",
+  "source_files": [
+    {
+      "path": "HANDOFF.md",
+      "source_modified_time": "2026-05-26T19:19:52.820Z",
+      "published_sha256": "af75a25d944620f4dda42d2f78200bc0cf1fd837c49431a70fb8f2b168f8429b",
+      "published_size": 10208,
+      "notes": "Personal local path generalized for public publication."
+    },
+    {
+      "path": "BUILDING_GUIDE_COMPLETE.md.pdf",
+      "source_modified_time": "2026-02-19T20:03:22.378Z",
+      "published_sha256": "628a071c50d668b218e46779a7eb040483b8cf8a847fe8df4da4ef8a6909e773",
+      "published_size": 976560,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/SERVICE_URL.txt",
+      "source_modified_time": "2026-08-13T17:01:18.092Z",
+      "published_sha256": "0d77ec69046ae42df2095431433123bacb3d691295b28907f88d36acd5f91ea4",
+      "published_size": 54,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/biblical_agent_enhanced.py",
+      "source_modified_time": "2026-08-13T16:23:34.587Z",
+      "published_sha256": "2f0a6e2a12fbd8aa46a4c98592140490f1a4436f9bef25e8c16f8d096728e8d7",
+      "published_size": 17957,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/api.py",
+      "source_modified_time": "2026-08-13T16:02:01.390Z",
+      "published_sha256": "3d098c40d00798a94c566af9a2b316c8496d65dfccff77a8fa8468549d6ff4ac",
+      "published_size": 14753,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/redeploy.ps1",
+      "source_modified_time": "2026-05-26T12:17:04.613Z",
+      "published_sha256": "e5c798f129448f6d33ecef9e839d3c78b85f1b46e5d4629641a1aeb2bdcd4f21",
+      "published_size": 1306,
+      "notes": "Personal local path generalized for public publication."
+    },
+    {
+      "path": "biblical-ai-clean/requirements_production.txt",
+      "source_modified_time": "2026-05-25T14:19:58.239Z",
+      "published_sha256": "f1ace530a95ae2224f800da4be5ee134407021e3ee4c0f8efb384e9937a0084e",
+      "published_size": 152,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/CLOUD_SQL_CONNECTION_NAME.txt",
+      "source_modified_time": "2026-05-25T13:38:38.043Z",
+      "published_sha256": "4c271fe9b568808e0f8250776838479ea915279a0ee7fbde832bf497ddd2c667",
+      "published_size": 52,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/Dockerfile",
+      "source_modified_time": "2026-05-18T12:26:33.736Z",
+      "published_sha256": "35c06b3af91f93069b026872ebffe588c4dade63c26bfff3f62013b14563f534",
+      "published_size": 583,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/deploy_to_gcp.ps1",
+      "source_modified_time": "2026-05-18T11:54:16.333Z",
+      "published_sha256": "4036102010ef9af056e144ee1e254e1f9e98981b7eb3cd1320c79979d3c34447",
+      "published_size": 10302,
+      "notes": "Lines 21–23: replaced hardcoded database password and API keys with environment-variable references. Do not run this historical deploy script without reviewing.; Personal local path generalized for public publication."
+    },
+    {
+      "path": "biblical-ai-clean/pattern_importer.py",
+      "source_modified_time": "2026-05-18T11:39:29.243Z",
+      "published_sha256": "1e02d765cb5461d63a8201e03ee9bf23a1fcbf1ea1c1df5f886aa1529450c309",
+      "published_size": 6973,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/GOOGLE_CLOUD_SETUP_COMPLETE.md",
+      "source_modified_time": "2026-05-18T11:32:31.665Z",
+      "published_sha256": "b7c71672e8503a7e87fdc6e40f9e59ad7cfbb2d30f97c10c5bb54ae92f8b5be8",
+      "published_size": 22985,
+      "notes": "Lines 866, 868, 870: removed credential-like example values defensively.; Personal local path generalized for public publication."
+    },
+    {
+      "path": "biblical-ai-clean/COPY_FILES_TO_PROJECT.ps1",
+      "source_modified_time": "2026-05-18T11:15:38.342Z",
+      "published_sha256": "8607e8bfc861c5eb1d7de4f0bf88c5447da283e20903890078328b3ccb652f83",
+      "published_size": 1144,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/Dockerfile_simple",
+      "source_modified_time": "2026-05-18T11:15:38.336Z",
+      "published_sha256": "f3771a9d4b02d6f567d3c459bc3305af31d3b976c94e7d614810854d42c0a5ca",
+      "published_size": 304,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/api_test.py",
+      "source_modified_time": "2026-05-18T11:15:38.328Z",
+      "published_sha256": "afacbc79902d1bbe4bd4f377ee11e2b0a07d99fcfe9273c0672a14892e308b0b",
+      "published_size": 1894,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/agent_v1.py",
+      "source_modified_time": "2025-12-24T15:29:58.300Z",
+      "published_sha256": "4c311d20e59460d5f0f0fe645d118d511bd542befca245d168b39424b1d5ef33",
+      "published_size": 3469,
+      "notes": "Line 9: removed hardcoded OpenAI credential; now requires environment variable."
+    },
+    {
+      "path": "biblical-ai-clean/test_exact_text.py",
+      "source_modified_time": "2025-12-04T14:14:57.315Z",
+      "published_sha256": "aae9b55dff82093585a215977570d773b32cce48bdf14e31638bf21ea47fad5f",
+      "published_size": 3994,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/parse_training_files.py",
+      "source_modified_time": "2025-11-25T17:21:51.721Z",
+      "published_sha256": "791598f37fc610e21b5a61dd64011c2a5dff16cb9a0bdf5d6ad54dc8cc867e9e",
+      "published_size": 8109,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/patterns_full_library.json",
+      "source_modified_time": "2025-11-25T16:40:33.298Z",
+      "published_sha256": "af79bc85425d2ec967d6cadfa6b02843f24d4805ae79f700182639a9ace7f493",
+      "published_size": 22846,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/debug_agent_query.py",
+      "source_modified_time": "2025-11-25T15:49:51.420Z",
+      "published_sha256": "da31a9a7093acc8a6be5f87f37c1b9595b6a86af7a1cfd94f0efe6154071c12b",
+      "published_size": 4240,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/test_self_query.py",
+      "source_modified_time": "2025-11-25T15:34:54.171Z",
+      "published_sha256": "abec008244d7e822e40ff3cc38aca672b59bc449b4540bd2037a5143e21efaa5",
+      "published_size": 3551,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/fix_embeddings.py",
+      "source_modified_time": "2025-11-25T15:31:24.887Z",
+      "published_sha256": "1ce4c107ecfdbded26b3dcfb32869517126552d2b30605645d0111ac2612a244",
+      "published_size": 2145,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/regenerate_embeddings.py",
+      "source_modified_time": "2025-11-25T15:25:25.607Z",
+      "published_sha256": "2e43d0ea95d6d93544cd8ecbee1afd28d0419db8cbe6ae8819c19433355f20da",
+      "published_size": 2703,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/test_formatting.py",
+      "source_modified_time": "2025-11-25T15:12:47.034Z",
+      "published_sha256": "85f93f5d4dd796a9acb577153af7fd141f4ca64f338576f3e23a2a295e5673b3",
+      "published_size": 2034,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/debug_same_text.py",
+      "source_modified_time": "2025-11-25T15:10:03.904Z",
+      "published_sha256": "44bf66850d27dd7d001ee0058ff57f245359d49439583c30e858a51cdfdd0676",
+      "published_size": 5710,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/biblical_agent_fixed.py",
+      "source_modified_time": "2025-11-25T15:06:49.694Z",
+      "published_sha256": "7db4f7587a8ab728f7db212204bfa94ec544caa1da7c3bdf458da48b451be701",
+      "published_size": 17681,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/debug_vector_format.py",
+      "source_modified_time": "2025-11-25T14:31:07.014Z",
+      "published_sha256": "e7c1b227e1f354d7ed7ac0dd7da9b3b93620366afd6a56136bba8ef88fb7f1be",
+      "published_size": 3368,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/debug_embeddings.py",
+      "source_modified_time": "2025-11-25T14:15:10.576Z",
+      "published_sha256": "aa795c7d032170dead2e83eefa759ee68cc7c982a291db7c14287cab2368f1a3",
+      "published_size": 4215,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/biblical_agent_aggressive_adapter.py",
+      "source_modified_time": "2025-11-25T14:10:03.474Z",
+      "published_sha256": "5e4362874d926a185b3fd4e7693906b25ea5ee2a7c66c7d746fe499c194e195d",
+      "published_size": 19746,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/biblical_agent_test_approach.py",
+      "source_modified_time": "2025-11-24T19:26:49.558Z",
+      "published_sha256": "a116a2f068337c3071ded673d79f680b1653fab730cdbd05f687cfef383492d6",
+      "published_size": 16245,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/biblical_agent_enhanced_iia.py",
+      "source_modified_time": "2025-11-24T18:49:51.589Z",
+      "published_sha256": "199682133c991e8d1dc0a01a2aab1d6653ef3785696e380c892a1542751bcc39",
+      "published_size": 15872,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/biblical_agent_enhanced_claude.py",
+      "source_modified_time": "2025-11-24T18:15:38.945Z",
+      "published_sha256": "3f08d22ba43de13981797cfb0f208ef6e778d1be957ae6fd0be1f971db370c46",
+      "published_size": 13438,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/test_pgvector.py",
+      "source_modified_time": "2025-11-24T17:17:11.821Z",
+      "published_sha256": "38e54b72e6e54b95311e65eb7ae3f18fc07dabb457470a4b8a96a316762ec938",
+      "published_size": 1122,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/test_direct.py",
+      "source_modified_time": "2025-11-24T17:03:23.798Z",
+      "published_sha256": "795f38b8b06d1b88ecfebd958b46777b3c2af95265b16bdb632e9b00e25bf441",
+      "published_size": 1311,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/test_query.py",
+      "source_modified_time": "2025-11-24T16:58:02.957Z",
+      "published_sha256": "fd2ecf448c96b50ad368101699ad9c75add342d7521b16d65af1e7a8f12958f7",
+      "published_size": 1487,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/generate_embeddings.py",
+      "source_modified_time": "2025-11-24T16:27:37.366Z",
+      "published_sha256": "2d5827b2422847a3d52505a518e5aaa03c8d3b4218fbcaee9ebae6a8d6678c4f",
+      "published_size": 1806,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/schema_complete.sql",
+      "source_modified_time": "2025-11-24T16:11:20.582Z",
+      "published_sha256": "7d5ef60da3712dbf4ff8ec41fae1da7e25f23613e6652da114c7d5153d365b1f",
+      "published_size": 3159,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/requirements.txt",
+      "source_modified_time": "2025-11-24T16:11:13.611Z",
+      "published_sha256": "04a9fe02d8a9edeca5228a10c30a30f2183ec519f70c24cc8dc0212c23556abf",
+      "published_size": 213,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/REBUILD_GUIDE.md",
+      "source_modified_time": "2025-11-24T16:11:12.524Z",
+      "published_sha256": "97c42ae28a7498120616c8d07c782cf6a70f6435892fab035af53a296a3c39ec",
+      "published_size": 3912,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/biblical_agent_fresh.py",
+      "source_modified_time": "2025-11-24T15:35:04.445Z",
+      "published_sha256": "661656ade7da02ea1968b551244313d07644444d201ea5af34a82b7960fd9e83",
+      "published_size": 6775,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/frontend/review.html",
+      "source_modified_time": "2026-08-13T16:03:13.165Z",
+      "published_sha256": "aa1d7b5dcf1a802a69cfcff2a60dfde27f734fe7c9e035120b4a7edb70021b35",
+      "published_size": 16648,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/frontend/vercel.json",
+      "source_modified_time": "2026-05-26T19:14:31.309Z",
+      "published_sha256": "47ad5d531bf3d8962eeba8a8ad70767bdb25c9a12e28f493227011cc7bc9e236",
+      "published_size": 116,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/frontend/admin.html",
+      "source_modified_time": "2026-05-26T19:04:52.095Z",
+      "published_sha256": "5d96d928d079134793430db40cd2851cc8cfceb5a23dba9b860e362fe6d0416d",
+      "published_size": 19507,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/frontend/.gitignore",
+      "source_modified_time": "2026-05-26T18:16:48.172Z",
+      "published_sha256": "319c3304702d205b9fba52d0f12ce3d388bacdade80ad223c550935fadaa20a6",
+      "published_size": 9,
+      "notes": ""
+    },
+    {
+      "path": "biblical-ai-clean/frontend/index.html",
+      "source_modified_time": "2026-05-26T16:07:43.796Z",
+      "published_sha256": "83ff383930716b0e6077fa598a5e3b373a516343d375bd5c82a4d5fd8abe766d",
+      "published_size": 13518,
+      "notes": ""
+    },
+    {
+      "path": "Laws/CONSTITUTION_v3_1_UNIFIED.pdf",
+      "source_modified_time": "2025-11-20T15:58:12.942Z",
+      "published_sha256": "ab3377395ad80d09b3563938d8918321bf09d1236e4fbfaaebabfd72d052c730",
+      "published_size": 370350,
+      "notes": ""
+    },
+    {
+      "path": "Laws/CONSTITUTION_v3_1_UNIFIED.md",
+      "source_modified_time": "2025-11-20T15:52:37.088Z",
+      "published_sha256": "fddc62f53efe1b109e75d32d0e20771a2c2b987ad8d4da6297abfadd550c7588",
+      "published_size": 32948,
+      "notes": ""
+    },
+    {
+      "path": "Laws/FEDERAL_LAW_10_FAMILY_SUPREME_REVELATION.md",
+      "source_modified_time": "2025-11-20T15:25:51.688Z",
+      "published_sha256": "2185637805c65cd04d30be43778b89a5cb3e9fc257a1cc1cca89df9f187fb0f3",
+      "published_size": 13085,
+      "notes": ""
+    },
+    {
+      "path": "Laws/NARRATIVE_PATTERNS_DATABASE.md",
+      "source_modified_time": "2025-11-20T15:25:51.688Z",
+      "published_sha256": "cb6c6a62cc747c9e68dbc078c5bb9fbb6b75545625c63e965de15615f0224a09",
+      "published_size": 41411,
+      "notes": ""
+    },
+    {
+      "path": "Laws/NUMERICAL_PATTERNS_STRUCTURE.md",
+      "source_modified_time": "2025-11-20T15:25:51.688Z",
+      "published_sha256": "310ad05d57a5a85880d19dd674814c30ad7355c23730a538ec3d397d35abab04",
+      "published_size": 13759,
+      "notes": ""
+    },
+    {
+      "path": "Laws/PATTERN_DATABASE_SYSTEM_OVERVIEW.md",
+      "source_modified_time": "2025-11-20T15:25:51.688Z",
+      "published_sha256": "ea72415b4bb13943bc6afec230b41244734c4b63b3b00de06b28856816c5be0e",
+      "published_size": 12481,
+      "notes": ""
+    },
+    {
+      "path": "Laws/ROMANS_1_20_CREATION_MAPPINGS.md",
+      "source_modified_time": "2025-11-20T15:25:51.688Z",
+      "published_sha256": "fb5e7456aa0839e3ff83dbcbc18613334d551a2d972c9f82deb22446afa6290a",
+      "published_size": 22620,
+      "notes": ""
+    },
+    {
+      "path": "Laws/CONSTITUTION_v3.1_AMENDMENT_FAMILY_PREEMINENCE.pdf",
+      "source_modified_time": "2025-11-20T15:24:27.346Z",
+      "published_sha256": "d15813b424e5c82cc75adea9ba895ea7f7e27f0298a8f1bc15e9a501cb80b0e6",
+      "published_size": 249889,
+      "notes": ""
+    },
+    {
+      "path": "Laws/CONSTITUTION_AMENDMENT_FAMILY_PREEMINENCE.md",
+      "source_modified_time": "2025-11-20T15:16:54.258Z",
+      "published_sha256": "b15e6a315fa53d9e29a8dcf55b4aeb5ea01901d9879059463144f107b033da90",
+      "published_size": 11905,
+      "notes": ""
+    },
+    {
+      "path": "Laws/FEDERAL_LAWS_SUMMARY.md.pdf",
+      "source_modified_time": "2025-11-18T02:06:37.220Z",
+      "published_sha256": "9992e0835efabdc97a88c330dd6ba2b2b78fe09c05ab875730f05857d141218d",
+      "published_size": 466427,
+      "notes": ""
+    },
+    {
+      "path": "Laws/CONSTITUTION_v3.0_FINAL.pdf",
+      "source_modified_time": "2025-11-17T14:31:31.945Z",
+      "published_sha256": "2ba2507c505d21b68c44cc2f959a82da61aef222cc6b4825ccfc79b86b30523a",
+      "published_size": 222516,
+      "notes": ""
+    },
+    {
+      "path": "Laws/constitutional_directives.md.pdf",
+      "source_modified_time": "2025-11-13T21:13:24.999Z",
+      "published_sha256": "e903fd98e40d7b4e93b6e416b44e37b7312c9b1d55491bc51b569b33d3ae082a",
+      "published_size": 167259,
+      "notes": ""
+    },
+    {
+      "path": "Laws/CONSTITUTIONAL_DIRECTIVES_COMPLETE.txt",
+      "source_modified_time": "2025-11-13T21:06:34.992Z",
+      "published_sha256": "048f84abccde46af42ff916d3f2544d9bc241d384e141a4ceae36a0c808d6686",
+      "published_size": 31934,
+      "notes": ""
+    },
+    {
+      "path": "Laws/interpretation_training_template.md",
+      "source_modified_time": "2025-11-11T19:51:45.784Z",
+      "published_sha256": "7ab1325ce36df41983e3e2fd8fb361ea4abf90ce37b329a1bbe6f5fa3f6e23a8",
+      "published_size": 1800,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/BUILDING_GUIDE_COMPLETE.pdf",
+      "source_modified_time": "2026-02-08T21:12:24.551Z",
+      "published_sha256": "628a071c50d668b218e46779a7eb040483b8cf8a847fe8df4da4ef8a6909e773",
+      "published_size": 976560,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/David & Goliath.pdf",
+      "source_modified_time": "2025-11-27T19:44:06.000Z",
+      "published_sha256": "c7ce9b29ec744ced6d0bddf5e5385645efbebf49d6d49e97d4f4512b2aed8e7d",
+      "published_size": 208521,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Cover My Nakedness Typology.md",
+      "source_modified_time": "2025-11-16T19:38:56.267Z",
+      "published_sha256": "e1b2b2a2ebba3efb690196d4c99fc73446a4187ce9cf2e8a1113b47b4355d70b",
+      "published_size": 4848,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Interpreter.pdf",
+      "source_modified_time": "2025-11-13T21:19:45.727Z",
+      "published_sha256": "fd10954e948e4f2315766a5c62bd0efc66303024fb5ecc2050b56b8744743d6b",
+      "published_size": 1036907,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/EXAMPLES_INVENTORY_COMPLETE.txt",
+      "source_modified_time": "2025-11-13T21:08:40.757Z",
+      "published_sha256": "7d36c3ab95dbf08cbbd088eda76022b6b03c610840b6eb1d7e0a3fc96be465a2",
+      "published_size": 16556,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Adam & Eve Marriage Typology.md",
+      "source_modified_time": "2025-11-13T14:22:28.028Z",
+      "published_sha256": "201becb97b848a01bad6d27b38ed0027c5207dcfce2601e8ab40850883949a2f",
+      "published_size": 1809,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/interpretation_training_template.md",
+      "source_modified_time": "2025-11-11T19:51:45.784Z",
+      "published_sha256": "7ab1325ce36df41983e3e2fd8fb361ea4abf90ce37b329a1bbe6f5fa3f6e23a8",
+      "published_size": 1800,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/BUILDING_GUIDE_COMPLETE.md.pdf",
+      "source_modified_time": "2025-11-25T21:47:25.244Z",
+      "published_sha256": "628a071c50d668b218e46779a7eb040483b8cf8a847fe8df4da4ef8a6909e773",
+      "published_size": 976560,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/parse_training_files.py",
+      "source_modified_time": "2025-11-25T17:23:39.288Z",
+      "published_sha256": "791598f37fc610e21b5a61dd64011c2a5dff16cb9a0bdf5d6ad54dc8cc867e9e",
+      "published_size": 8109,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/example_06_redemption_of_canaan.txt",
+      "source_modified_time": "2025-11-22T17:14:08.534Z",
+      "published_sha256": "e6c31766e603e8ef0d4622848fb89db18dac3dd1db8abda3203f719843e2fd80",
+      "published_size": 7897,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/example_12_lame_man_38_years.txt",
+      "source_modified_time": "2025-11-20T16:59:17.651Z",
+      "published_sha256": "98e5a926ff349bd31ed8f257789bfe6e2fb2dc8d229c4d422cea6ee86f3fd29d",
+      "published_size": 7687,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/example_11_42_steps_of_god.txt",
+      "source_modified_time": "2025-11-20T14:24:48.618Z",
+      "published_sha256": "20e2742756fd3adcbe8cec80128c31d0cd121147b8126f4ba9c44a5958dfd737",
+      "published_size": 10099,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/example_10_sign_of_Jonah.txt",
+      "source_modified_time": "2025-11-20T14:13:04.577Z",
+      "published_sha256": "44130821352d324d82359b12a446c9873163f04c5c9d37b950375f7d27d00ff5",
+      "published_size": 10093,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/example_07_sabbath.txt",
+      "source_modified_time": "2025-11-20T01:07:20.901Z",
+      "published_sha256": "5d5e718aac159419d581e27f9c4fdcf28b3bea8f5bd087231afa9832710e759c",
+      "published_size": 6877,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/example_09_david_solomon_buidling_gods_house.txt",
+      "source_modified_time": "2025-11-17T20:27:08.244Z",
+      "published_sha256": "675a75bf08685013b785ca6780125ee5a3370a3df41d979f7da4d9eb3804f322",
+      "published_size": 8463,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/example_08_pain_in_childbearing.txt",
+      "source_modified_time": "2025-11-17T19:06:30.532Z",
+      "published_sha256": "7a6ec051e47df77b90c81795653475ee931bfeccb3b9375786899a7d250309e5",
+      "published_size": 6135,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/example_05_circumcision.txt",
+      "source_modified_time": "2025-11-17T17:27:12.320Z",
+      "published_sha256": "16ceb3d456dcabd23630819b5a16afce003257fcedf8624850c60ba1ec18fc74",
+      "published_size": 8968,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/example_04_satan_devil_theology.txt",
+      "source_modified_time": "2025-11-17T17:24:24.881Z",
+      "published_sha256": "9ec5b4769a5155349c24027787ea20c8ae85d3169aca55de60edc8ee055205e1",
+      "published_size": 7391,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/example_04_satan_evil_spiritual_warfare.pdf",
+      "source_modified_time": "2025-11-17T17:05:37.398Z",
+      "published_sha256": "a0a207da3030a14b199b3d02909bbe91a3531c02e950d723cdd9454675d3bb35",
+      "published_size": 350250,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/example_03_power_of_the_cross.txt",
+      "source_modified_time": "2025-11-17T16:52:38.962Z",
+      "published_sha256": "4aa6667785dfe076764cd8f380168be005b932ef9da7fd234a58610d8b6bfac0",
+      "published_size": 5502,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/example_02_marriage_foundation.pdf",
+      "source_modified_time": "2025-11-13T21:15:10.136Z",
+      "published_sha256": "ca2fa7b923d58fcc78bfed8343e1971830050d43f84e98d220b1de18b0946740",
+      "published_size": 319579,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/example_01_noah_baptism.pdf",
+      "source_modified_time": "2025-11-13T21:14:21.040Z",
+      "published_sha256": "ccec6a06ce09af0036e63c4b91fe4de8477e94fa1b71d0509f51b8bfda172c25",
+      "published_size": 188502,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/example_02_marriage_foundation_REVISED.txt",
+      "source_modified_time": "2025-11-13T21:07:59.116Z",
+      "published_sha256": "b0156b3b77da58cfb72c8980ad406a51153d12afa029cb6262097357a5488eb0",
+      "published_size": 22290,
+      "notes": ""
+    },
+    {
+      "path": "Training Templates/Christ Centered Biblical Intepreter/example_01_noah_baptism.txt",
+      "source_modified_time": "2025-11-13T21:07:32.927Z",
+      "published_sha256": "07f9e11c883b2112280520b220cf120d76fe0300bd79c55a791008f494491cb0",
+      "published_size": 6439,
+      "notes": ""
+    }
+  ],
+  "excluded": [
+    "Credentials and local deployment linkage",
+    "Private correspondence",
+    "Live database contents and user interactions",
+    "Private archival location and internal file identifiers"
+  ]
+}

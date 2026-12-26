@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pattern Manager · Biblical AI Admin</title>
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #fdf8f0;
+      --parchment: #f5ead8;
+      --brown-dark: #2c1810;
+      --brown-mid: #5c3d2e;
+      --brown-light: #8b6343;
+      --text: #1a0f0a;
+      --text-light: #5c4033;
+      --border: #d4b896;
+      --shadow: rgba(44,24,16,0.12);
+      --green: #2d6a4f;
+      --red: #8b2020;
+      --red-light: #fff5f5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: var(--brown-dark);
+      color: var(--gold-light);
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--gold);
+    }
+    header h1 { font-size: 1.3rem; font-weight: normal; letter-spacing: 0.04em; }
+    header a {
+      color: var(--gold-light);
+      opacity: 0.7;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-style: italic;
+    }
+    header a:hover { opacity: 1; }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      min-height: calc(100vh - 65px);
+    }
+
+    /* Left panel — pattern list */
+    .sidebar {
+      border-right: 1px solid var(--border);
+      background: white;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--parchment);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-header span {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brown-light);
+    }
+
+    .add-btn {
+      background: var(--brown-dark);
+      color: var(--gold-light);
+      border: none;
+      border-radius: 5px;
+      padding: 0.4rem 0.9rem;
+      font-family: 'Georgia', serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .add-btn:hover { background: var(--brown-mid); }
+
+    .pattern-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.5rem 0;
+    }
+
+    .pattern-item {
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid #f0e8dc;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .pattern-item:hover { background: var(--cream); }
+    .pattern-item.active { background: var(--parchment); border-left: 3px solid var(--gold); }
+
+    .pattern-item-icon {
+      color: var(--gold);
+      font-size: 1.1rem;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .pattern-item-body { flex: 1; min-width: 0; }
+    .pattern-item-name {
+      font-size: 0.92rem;
+      color: var(--brown-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pattern-item-ref {
+      font-size: 0.78rem;
+      color: var(--brown-light);
+      font-style: italic;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .list-loading, .list-empty {
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-light);
+      font-style: italic;
+      font-size: 0.9rem;
+    }
+
+    /* Right panel — form */
+    .main-panel {
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    .form-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 2px 12px var(--shadow);
+      max-width: 700px;
+    }
+
+    .form-title {
+      font-size: 1.2rem;
+      color: var(--brown-dark);
+      margin-bottom: 0.25rem;
+    }
+    .form-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      font-style: italic;
+      margin-bottom: 1.75rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .form-grid .full { grid-column: 1 / -1; }
+
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .field label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--brown-light);
+    }
+
+    .field input, .field textarea {
+      border: 1.5px solid var(--border);
+      border-radius: 5px;
+      padding: 0.6rem 0.8rem;
+      font-family: 'Georgia', serif;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--cream);
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .field input:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: white;
+    }
+    .field textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+
+    .form-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+      align-items: center;
+    }
+
+    .save-btn {
+      background: var(--brown-dark);
+      color: var(--gold-light);
+      border: none;
+      border-radius: 6px;
+      padding: 0.65rem 1.75rem;
+      font-family: 'Georgia', serif;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .save-btn:hover { background: var(--brown-mid); }
+    .save-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .cancel-btn {
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 0.6rem 1.25rem;
+      font-family: 'Georgia', serif;
+      font-size: 0.95rem;
+      color: var(--brown-mid);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cancel-btn:hover { border-color: var(--brown-mid); }
+
+    .delete-btn {
+      background: none;
+      border: 1.5px solid #e8c0c0;
+      border-radius: 6px;
+      padding: 0.6rem 1.25rem;
+      font-family: 'Georgia', serif;
+      font-size: 0.95rem;
+      color: var(--red);
+      cursor: pointer;
+      margin-left: auto;
+      transition: all 0.2s;
+    }
+    .delete-btn:hover { background: var(--red-light); border-color: var(--red); }
+
+    .status-msg {
+      font-size: 0.88rem;
+      padding: 0.6rem 1rem;
+      border-radius: 5px;
+      display: none;
+    }
+    .status-msg.success {
+      background: #f0faf4;
+      border: 1px solid #a8d5b5;
+      color: var(--green);
+      display: block;
+    }
+    .status-msg.error {
+      background: var(--red-light);
+      border: 1px solid #f5c6c6;
+      color: var(--red);
+      display: block;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-light);
+    }
+    .empty-state .cross { font-size: 3rem; opacity: 0.15; margin-bottom: 1rem; }
+    .empty-state h2 { font-size: 1.1rem; font-weight: normal; margin-bottom: 0.5rem; }
+    .empty-state p { font-size: 0.88rem; font-style: italic; }
+
+    /* Spinner */
+    .spinner-inline {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid var(--border);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+      margin-right: 0.4rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 700px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 280px; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>✝ Pattern Manager</h1>
+  <a href="index.html">← Back to interpreter</a>
+</header>
+
+<div class="layout">
+
+  <!-- Sidebar: pattern list -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span id="patternCount">Loading…</span>
+      <button class="add-btn" onclick="newPattern()">+ Add Pattern</button>
+    </div>
+    <div class="pattern-list" id="patternList">
+      <div class="list-loading">Loading patterns…</div>
+    </div>
+  </aside>
+
+  <!-- Main: form -->
+  <div class="main-panel" id="mainPanel">
+    <div class="empty-state">
+      <div class="cross">✝</div>
+      <h2>Select a pattern to edit</h2>
+      <p>or click "+ Add Pattern" to create a new one</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const API = 'https://biblical-ai-agent-yoqzm2r6ya-uc.a.run.app';
+  let patterns = [];
+  let activeId = null;
+
+  // ── Load pattern list ──────────────────────────────────────────────────────
+  async function loadPatterns() {
+    try {
+      const res = await fetch(`${API}/patterns?limit=200`);
+      patterns = await res.json();
+      renderList();
+    } catch (e) {
+      document.getElementById('patternList').innerHTML =
+        `<div class="list-empty">Could not load patterns: ${e.message}</div>`;
+    }
+  }
+
+  function renderList() {
+    const count = patterns.length;
+    document.getElementById('patternCount').textContent =
+      `${count} pattern${count !== 1 ? 's' : ''}`;
+
+    if (count === 0) {
+      document.getElementById('patternList').innerHTML =
+        '<div class="list-empty">No patterns yet. Add one!</div>';
+      return;
+    }
+
+    document.getElementById('patternList').innerHTML = patterns.map(p => `
+      <div class="pattern-item ${p.pattern_id === activeId ? 'active' : ''}"
+           onclick="loadPattern(${p.pattern_id})" id="item-${p.pattern_id}">
+        <span class="pattern-item-icon">✦</span>
+        <div class="pattern-item-body">
+          <div class="pattern-item-name">${escHtml(p.pattern_name)}</div>
+          <div class="pattern-item-ref">${escHtml(p.ot_reference || '—')}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ── Load a single pattern for editing ─────────────────────────────────────
+  async function loadPattern(id) {
+    setActive(id);
+    showForm(null, true); // skeleton while loading
+
+    try {
+      const res = await fetch(`${API}/patterns/${id}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const p = await res.json();
+      showForm(p, false);
+    } catch (e) {
+      showError(`Could not load pattern: ${e.message}`);
+    }
+  }
+
+  function setActive(id) {
+    document.querySelectorAll('.pattern-item').forEach(el => el.classList.remove('active'));
+    const el = document.getElementById(`item-${id}`);
+    if (el) el.classList.add('active');
+    activeId = id;
+  }
+
+  // ── Show form ──────────────────────────────────────────────────────────────
+  function showForm(p, loading) {
+    const isNew = !p || !p.pattern_id;
+    const id = p?.pattern_id ?? null;
+
+    document.getElementById('mainPanel').innerHTML = `
+      <div class="form-card">
+        <div class="form-title">${isNew ? 'New Pattern' : 'Edit Pattern'}</div>
+        <div class="form-subtitle">${isNew
+          ? 'Fill in the fields below — an embedding will be generated automatically when you save.'
+          : `Pattern ID ${id} · Saving will regenerate the embedding.`}</div>
+
+        <div id="statusMsg" class="status-msg"></div>
+
+        <div class="form-grid">
+          <div class="field full">
+            <label>Pattern Name *</label>
+            <input id="f_pattern_name" type="text" placeholder="e.g. Noah's Flood → Baptism"
+              value="${escAttr(p?.pattern_name)}" ${loading ? 'disabled' : ''} />
+          </div>
+          <div class="field full">
+            <label>Short Description</label>
+            <input id="f_short_description" type="text" placeholder="One-line summary"
+              value="${escAttr(p?.short_description)}" ${loading ? 'disabled' : ''} />
+          </div>
+          <div class="field">
+            <label>OT Reference</label>
+            <textarea id="f_ot_reference" placeholder="Old Testament passage + summary"
+              ${loading ? 'disabled' : ''}>${escHtml(p?.ot_reference ?? '')}</textarea>
+          </div>
+          <div class="field">
+            <label>NT Reference</label>
+            <textarea id="f_nt_reference" placeholder="New Testament passage"
+              ${loading ? 'disabled' : ''}>${escHtml(p?.nt_reference ?? '')}</textarea>
+          </div>
+          <div class="field full">
+            <label>NT Fulfillment</label>
+            <textarea id="f_nt_fulfillment" placeholder="How the NT fulfills the OT type"
+              ${loading ? 'disabled' : ''}>${escHtml(p?.nt_fulfillment ?? '')}</textarea>
+          </div>
+          <div class="field full">
+            <label>Christological Interpretation</label>
+            <textarea id="f_christological_interpretation" placeholder="How this points to Christ"
+              ${loading ? 'disabled' : ''}>${escHtml(p?.christological_interpretation ?? '')}</textarea>
+          </div>
+          <div class="field full">
+            <label>Spiritual Meaning</label>
+            <textarea id="f_spiritual_meaning" placeholder="Deeper spiritual significance"
+              ${loading ? 'disabled' : ''}>${escHtml(p?.spiritual_meaning ?? '')}</textarea>
+          </div>
+          <div class="field full">
+            <label>How It Reveals Love</label>
+            <textarea id="f_how_reveals_love" placeholder="How this passage reveals God's love"
+              ${loading ? 'disabled' : ''}>${escHtml(p?.how_reveals_love ?? '')}</textarea>
+          </div>
+          <div class="field full">
+            <label>Cross References <span style="font-style:italic;font-size:0.78rem;text-transform:none">(comma-separated)</span></label>
+            <input id="f_cross_references" type="text" placeholder="e.g. Romans 6:3, Colossians 2:11"
+              value="${escAttr((p?.cross_references || []).join(', '))}" ${loading ? 'disabled' : ''} />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="save-btn" id="saveBtn" onclick="savePattern(${id})" ${loading ? 'disabled' : ''}>
+            ${loading ? '<span class=\'spinner-inline\'></span>Loading…' : isNew ? 'Save Pattern' : 'Update Pattern'}
+          </button>
+          <button class="cancel-btn" onclick="cancelForm()">Cancel</button>
+          ${!isNew ? `<button class="delete-btn" onclick="confirmDelete(${id})">Delete</button>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function newPattern() {
+    activeId = null;
+    document.querySelectorAll('.pattern-item').forEach(el => el.classList.remove('active'));
+    showForm({}, false);
+  }
+
+  function cancelForm() {
+    activeId = null;
+    document.querySelectorAll('.pattern-item').forEach(el => el.classList.remove('active'));
+    document.getElementById('mainPanel').innerHTML = `
+      <div class="empty-state">
+        <div class="cross">✝</div>
+        <h2>Select a pattern to edit</h2>
+        <p>or click "+ Add Pattern" to create a new one</p>
+      </div>`;
+  }
+
+  // ── Save (create or update) ────────────────────────────────────────────────
+  async function savePattern(id) {
+    const name = document.getElementById('f_pattern_name').value.trim();
+    if (!name) { showStatusMsg('error', 'Pattern Name is required.'); return; }
+
+    const crossRefRaw = document.getElementById('f_cross_references').value;
+    const crossRefs = crossRefRaw.split(',').map(s => s.trim()).filter(Boolean);
+
+    const body = {
+      pattern_name: name,
+      short_description: document.getElementById('f_short_description').value.trim() || null,
+      ot_reference: document.getElementById('f_ot_reference').value.trim() || null,
+      nt_reference: document.getElementById('f_nt_reference').value.trim() || null,
+      nt_fulfillment: document.getElementById('f_nt_fulfillment').value.trim() || null,
+      christological_interpretation: document.getElementById('f_christological_interpretation').value.trim() || null,
+      spiritual_meaning: document.getElementById('f_spiritual_meaning').value.trim() || null,
+      how_reveals_love: document.getElementById('f_how_reveals_love').value.trim() || null,
+      cross_references: crossRefs,
+    };
+
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-inline"></span>Generating embedding…';
+
+    try {
+      const url = id ? `${API}/patterns/${id}` : `${API}/patterns`;
+      const method = id ? 'PUT' : 'POST';
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.detail || `HTTP ${res.status}`);
+      }
+
+      const result = await res.json();
+      showStatusMsg('success', id
+        ? `Pattern updated successfully.`
+        : `Pattern "${result.pattern_name}" created (ID ${result.pattern_id}).`);
+
+      btn.disabled = false;
+      btn.textContent = 'Update Pattern';
+
+      // Refresh list
+      await loadPatterns();
+      const newId = id || result.pattern_id;
+      setActive(newId);
+      activeId = newId;
+
+    } catch (e) {
+      showStatusMsg('error', `Error: ${e.message}`);
+      btn.disabled = false;
+      btn.textContent = id ? 'Update Pattern' : 'Save Pattern';
+    }
+  }
+
+  // ── Delete ─────────────────────────────────────────────────────────────────
+  function confirmDelete(id) {
+    const name = patterns.find(p => p.pattern_id === id)?.pattern_name || `Pattern ${id}`;
+    if (!confirm(`Delete "${name}"?\n\nThis cannot be undone.`)) return;
+    deletePattern(id);
+  }
+
+  async function deletePattern(id) {
+    try {
+      const res = await fetch(`${API}/patterns/${id}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      cancelForm();
+      await loadPatterns();
+    } catch (e) {
+      alert(`Could not delete: ${e.message}`);
+    }
+  }
+
+  // ── Helpers ────────────────────────────────────────────────────────────────
+  function showStatusMsg(type, msg) {
+    const el = document.getElementById('statusMsg');
+    if (!el) return;
+    el.className = `status-msg ${type}`;
+    el.textContent = msg;
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function showError(msg) {
+    document.getElementById('mainPanel').innerHTML =
+      `<div style="padding:2rem;color:var(--red);font-style:italic;">${escHtml(msg)}</div>`;
+  }
+
+  function escHtml(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function escAttr(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+  }
+
+  // ── Init ───────────────────────────────────────────────────────────────────
+  loadPatterns();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1 @@
+﻿biblical-interpreter:us-central1:biblical-ai-db

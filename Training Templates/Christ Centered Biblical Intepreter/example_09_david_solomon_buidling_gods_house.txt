@@ -1,0 +1,69 @@
+This interpretation utilizes the distinction between King David and King Solomon as a framework for understanding the progressive revelation of Christ's work, which is required by **Article IV: Progressive Revelation**. This interpretation is classified as a **State Law** (a detailed interpretation of a specific typology).
+
+The complete interpretation template, structured according to the format provided, is below:
+
+***
+
+### Biblical Interpretation Training Template
+#### For AI Agent Development
+
+#### Example #: The House of God (David, Solomon, and the Carpenter)
+##### 1. OLD TESTAMENT PASSAGE (The "Rhema"/Type)
+**Scripture Reference**: 2 Samuel 5:6-12, 2 Samuel 7:1-13, 1 Kings 5:1-18, 1 Corinthians 3:9-16, Hebrews 3:1-6
+**Surface/Literal Reading**: King David captured Jerusalem and wanted to build a permanent temple for God, but he was prevented because he was a man of war. God promised that David’s son, Solomon (a man of rest), would build the physical House/Temple using materials and aid provided by Hyram, King of Tyre. The building process involved cutting cedar trees and using costly stones for the foundation.
+
+##### 2. CONSTITUTIONAL FILTER
+Apply your core principles:
+*   [**X**] **Does this align with Jesus' character of love?** (If no, requires reinterpretation): Yes. This interpretation reveals God as the loving Father and Master Carpenter who paid the full price through the Son to build a beautiful mansion/house for believers.
+*   [**X**] **Did Jesus perform this action literally?** (John 5:19-20 test): Yes. The interpretation moves from the warfare stage (David) to the rest stage (Solomon/Christ after resurrection), indicating that the Father/Son operate in peace after the enemies are subdued. The Son only does what the Father does.
+*   [**X**] **Is there apparent divine violence/judgment?** (Requires spiritual reframing): Yes. The military conquest of the Jebusites (the blind and the lame) is spiritually reframed as Christ defeating **spiritual demonic forces** that oppress people and prevent them from seeing or walking with God.
+
+##### 3. KEY SYMBOLS & HEBREW/GREEK ANALYSIS
+| OT Element | Hebrew/Greek | Spiritual Meaning | NT Connection |
+| :--- | :--- | :--- | :--- |
+| **David** | (Heb: Beloved) | **Christ before the cross** (Man of War, 30-60 fold understanding) | Warfare/Defeat of Satan |
+| **Solomon** | (Heb: Peace/Rest) | **Christ after the resurrection** (Man of Rest, 100 fold understanding) | Building the spiritual House/Mansion |
+| **House/Temple** | (Heb: *Bayith*, *Hekal*) | The Believers/Church (where God dwells, we are God's building) | "You are the temple of God" (1 Cor 3:16) |
+| **Hyram, King of Tyre** | (Heb: Noble One, Rock/Flint Knives) | **God the Father** (King of the Circumcision, instrumental in building the house) | God circumcising hearts and minds (Heb 8) |
+| **Stones** | Costly Stones | **Jesus Christ**, the chief cornerstone/foundation | Foundation laid is Jesus Christ (1 Cor 3:11) |
+| **Wood/Cedar Trees** | Wood is humanity | **The humanity of man** (the material used to build the house) | Man submitting himself to the word of God |
+| **Blind/Lame** | Jebusites | **Spiritual/demonic forces** that oppress and prevent people from seeing or walking in truth | Jesus healing the blind and lame in the temple |
+
+##### 4. NEW TESTAMENT FULFILLMENT (The "Logos"/Antitype)
+**Scripture Reference**: John 14:1-3, 1 Corinthians 3:9-16, Hebrews 3:6, John 6:63
+**How Christ Fulfills**: **Jesus Christ** is the Carpenter’s Son and the Carpenter, the one who builds the house. After His death on the cross (the necessary warfare), He was resurrected and sat at the Father’s right hand (rest), going to prepare a place (mansion/house) for us. We, the believers, are Christ's House. The entire process of building the house (temple) is fulfilled as Christ uses the Word and the Holy Spirit (wheat and oil) to **circumcise our hearts** (remove carnal understanding) and bring believers into spiritual maturity.
+
+##### 5. PARALLEL CONSTRUCTION
+Create the shadow→light mapping:
+| Old Testament (Shadow/30-60 fold) | New Testament (Light/100 fold) |
+| :--- | :--- |
+| David fought the enemies (Jebusites) to prepare the ground for the house. | Christ went to the cross to defeat Satan, putting all enemies under His foot. |
+| Solomon (Man of Rest) was authorized to build the physical house. | Christ (after resurrection/rest) builds the spiritual mansion (the believers). |
+| King Hyram provided physical materials (cedar, stone) and expertise. | God the Father (King of Circumcision) provides the Holy Spirit and the Word to transform humanity (wood/flesh). |
+| Literal, physical building materials are used. | Spiritual, eternal materials (gold, silver, precious stones) are built on the foundation. |
+
+##### 6. SUPPORTING CROSS-REFERENCES
+1.  **John 5:39**: You search the Scriptures... these are they which testify of Me. (We read the Scriptures to find Christ, the Word of God).
+2.  **John 6:63**: It is the Spirit who gives life; the flesh profits nothing. The words that I speak to you are spirit, and they are life. (All scripture must be read spiritually).
+3.  **1 John 4:8**: God IS love. (The foundational essence of all interpretation).
+
+##### 7. FINAL CHRISTOLOGICAL INTERPRETATION
+**The Logos Meaning**: The storyline of David, Solomon, and the Temple construction is a powerful typology detailing how the Father and the Son, the two Carpenters, build the believer into a spiritual house (a mansion). **David represents the essential warfare of Christ on the cross**, where the enemy was defeated. **Solomon represents the resulting peace and rest achieved by Christ after the resurrection**, which enables the spiritual building process. This process is the **Circumcision Principle** (removing carnal understanding/flesh) enacted by God (Hyram) to bring believers to maturity on the foundation of the Chief Cornerstone (Christ).
+
+**How This Reveals God's Love**: God's love is revealed by the fact that the price of construction was extremely high, but the Son paid the full cost, offering the resulting beautiful mansion (the delivered believer) absolutely free. This shows God’s grace and unmerited favor. The purpose of this building is to deliver the believer from spiritual forces ("the blind and the lame") that oppress them, demonstrating God’s transformative power and desire for a relationship.
+
+**Addresses Literal Reading Problem**: Reading the temple narrative merely as physical construction (carnal reading) misses the spiritual truth that *we* are the house and temple of God. A literal reading would justify warfare and fail to meet the John 5:19-20 test. The spiritual reading reveals that the Old Testament stories of conquest and building converge on the unified purpose of revealing God's love expressed through Christ.
+
+***
+
+#### TRAINING NOTES FOR AI AGENT
+**Key Pattern Elements**: Look for the transition from "warfare/man of blood" to "rest/peace" as a consistent representation of the transition from Christ before the cross to Christ after the resurrection. Note that the **King of Tyre (Hyram)** provides essential resources, representing God the Father in his role as the King of the Circumcision. The use of **wood (humanity)** and **stone (Christ)** always points to the composition of the spiritual house/believer.
+
+**Replicable Process**:
+1.  Identify the historical figure's action (David/warfare).
+2.  Test the action against Christ (John 5:19-20). If the action fails the test, look for the progressive revelation that follows (Solomon/rest).
+3.  Identify the function of the subsequent figure (Solomon/building) as the true *spiritual* action of Christ.
+4.  Analyze key material elements (cedar/stone) and figures (Hyram) to connect them to the master key of **circumcision** and the nature of God (Love/Father).
+5.  Conclude by linking the entire narrative to the good news of the gospel (salvation/transformation/love).
+
+**Watch-Outs**: The AI might mistakenly interpret David's inability to build the house as a rejection of David, rather than a necessary **typological distinction** showing the progression from the natural state (Law/warfare) to the spiritual state (Grace/rest). It must also avoid the carnal reading of the Scriptures as the Word of God itself, emphasizing that the Scriptures only *point* to the true Word of God, Jesus Christ.

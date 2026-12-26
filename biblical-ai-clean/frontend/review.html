@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q&A Review · Biblical AI</title>
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #fdf8f0;
+      --parchment: #f5ead8;
+      --brown-dark: #2c1810;
+      --brown-mid: #5c3d2e;
+      --brown-light: #8b6343;
+      --text: #1a0f0a;
+      --text-light: #5c4033;
+      --border: #d4b896;
+      --shadow: rgba(44,24,16,0.12);
+      --green: #2d6a4f;
+      --green-light: #f0faf4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: var(--brown-dark);
+      color: var(--gold-light);
+      padding: 1.25rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--gold);
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    header h1 { font-size: 1.3rem; font-weight: normal; letter-spacing: 0.04em; }
+    .header-links { display: flex; gap: 1.25rem; }
+    .header-links a {
+      color: var(--gold-light);
+      opacity: 0.7;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-style: italic;
+    }
+    .header-links a:hover { opacity: 1; }
+
+    /* Stats bar */
+    .stats-bar {
+      display: flex;
+      gap: 1.25rem;
+      padding: 1.25rem 2rem;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 1.25rem;
+      min-width: 140px;
+      flex: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brown-light);
+      margin-bottom: 0.3rem;
+    }
+    .stat-value {
+      font-size: 1.6rem;
+      color: var(--brown-dark);
+      line-height: 1;
+    }
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      font-style: italic;
+      margin-top: 0.2rem;
+    }
+
+    /* Top patterns */
+    .top-patterns {
+      padding: 1rem 2rem;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .top-patterns-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brown-light);
+      flex-shrink: 0;
+    }
+    .pattern-chip {
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      color: var(--brown-mid);
+      font-style: italic;
+      white-space: nowrap;
+    }
+    .pattern-chip .count {
+      font-style: normal;
+      font-size: 0.72rem;
+      opacity: 0.7;
+      margin-left: 0.3rem;
+    }
+
+    /* Controls */
+    .controls {
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      background: var(--cream);
+    }
+    .controls label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .controls select {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.3rem 0.5rem;
+      font-family: 'Georgia', serif;
+      font-size: 0.85rem;
+      background: white;
+      color: var(--text);
+    }
+    .refresh-btn {
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: 5px;
+      padding: 0.35rem 0.9rem;
+      font-family: 'Georgia', serif;
+      font-size: 0.85rem;
+      color: var(--brown-mid);
+      cursor: pointer;
+      margin-left: auto;
+    }
+    .refresh-btn:hover { border-color: var(--gold); }
+    .result-count {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    /* Table */
+    .table-wrap {
+      padding: 1.5rem 2rem;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+
+    thead {
+      background: var(--parchment);
+      border-bottom: 2px solid var(--border);
+    }
+    th {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--brown-light);
+      font-weight: normal;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #f0e8dc;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--cream); }
+    tbody tr.expanded { background: var(--parchment); }
+
+    td {
+      padding: 0.85rem 1rem;
+      vertical-align: top;
+      font-size: 0.9rem;
+    }
+
+    .td-query {
+      max-width: 340px;
+      color: var(--brown-dark);
+      line-height: 1.4;
+    }
+
+    .td-patterns {
+      max-width: 200px;
+    }
+    .pattern-tag {
+      display: inline-block;
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 0.1rem 0.4rem;
+      font-size: 0.72rem;
+      color: var(--brown-mid);
+      font-style: italic;
+      margin: 1px;
+      white-space: nowrap;
+    }
+
+    .love-pill {
+      display: inline-block;
+      background: var(--brown-dark);
+      color: var(--gold-light);
+      border-radius: 12px;
+      padding: 0.2rem 0.65rem;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    .love-pill.high { background: var(--green); }
+
+    .grade-badge {
+      display: inline-block;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 24px;
+      font-size: 0.78rem;
+      font-weight: bold;
+    }
+    .grade-A { background: var(--green-light); color: var(--green); border: 1px solid #a8d5b5; }
+    .grade-B { background: #fff8e6; color: #8b6300; border: 1px solid #e8d098; }
+
+    .td-date {
+      white-space: nowrap;
+      color: var(--text-light);
+      font-size: 0.8rem;
+    }
+
+    .td-user {
+      color: var(--text-light);
+      font-size: 0.82rem;
+      font-style: italic;
+    }
+
+    /* Expanded row */
+    .expand-row td {
+      padding: 0;
+      background: var(--cream);
+    }
+    .expand-content {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 2px solid var(--gold);
+      background: white;
+    }
+    .expand-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brown-light);
+      margin-bottom: 0.5rem;
+    }
+    .expand-text {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--text);
+      white-space: pre-wrap;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.25rem;
+    }
+    .page-btn {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 5px;
+      padding: 0.4rem 1rem;
+      font-family: 'Georgia', serif;
+      font-size: 0.88rem;
+      color: var(--brown-mid);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .page-btn:hover { border-color: var(--gold); }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .page-info { font-size: 0.85rem; color: var(--text-light); font-style: italic; }
+
+    /* Loading / empty */
+    .table-msg {
+      padding: 3rem;
+      text-align: center;
+      color: var(--text-light);
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 20px; height: 20px;
+      border: 2px solid var(--border);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+      margin-right: 0.5rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 600px) {
+      .stats-bar, .controls, .table-wrap { padding-left: 1rem; padding-right: 1rem; }
+      th, td { padding: 0.6rem 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>✝ Q&amp;A Review</h1>
+  <div class="header-links">
+    <a href="admin.html">Pattern Manager</a>
+    <a href="index.html">← Interpreter</a>
+  </div>
+</header>
+
+<!-- Stats -->
+<div class="stats-bar" id="statsBar">
+  <div class="stat-card"><div class="stat-label">Total Queries</div><div class="stat-value" id="sTotalQueries">—</div></div>
+  <div class="stat-card"><div class="stat-label">Avg Love Score</div><div class="stat-value" id="sAvgLove">—</div><div class="stat-sub">out of 10</div></div>
+  <div class="stat-card"><div class="stat-label">Grade A</div><div class="stat-value" id="sGradeA">—</div><div class="stat-sub" id="sGradeAPct"></div></div>
+  <div class="stat-card"><div class="stat-label">Last Query</div><div class="stat-value" style="font-size:1rem;padding-top:4px" id="sLastQuery">—</div></div>
+</div>
+
+<!-- Top patterns -->
+<div class="top-patterns" id="topPatterns" style="display:none">
+  <span class="top-patterns-label">Most retrieved patterns</span>
+  <div id="topPatternChips"></div>
+</div>
+
+<!-- Controls -->
+<div class="controls">
+  <span class="result-count" id="resultCount"></span>
+  <label>Show
+    <select id="limitSelect" onchange="reload()">
+      <option value="25">25</option>
+      <option value="50" selected>50</option>
+      <option value="100">100</option>
+    </select>
+    per page
+  </label>
+  <button class="refresh-btn" onclick="reload()">↻ Refresh</button>
+</div>
+
+<!-- Table -->
+<div class="table-wrap">
+  <table id="mainTable">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Question</th>
+        <th>Patterns Retrieved</th>
+        <th>Love</th>
+        <th>Grade</th>
+        <th>User</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+      <tr><td colspan="7" class="table-msg"><span class="spinner"></span>Loading…</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Pagination -->
+<div class="pagination">
+  <button class="page-btn" id="prevBtn" onclick="prevPage()" disabled>← Previous</button>
+  <span class="page-info" id="pageInfo"></span>
+  <button class="page-btn" id="nextBtn" onclick="nextPage()" disabled>Next →</button>
+</div>
+
+<script>
+  const API = 'https://biblical-ai-agent-yoqzm2r6ya-uc.a.run.app';
+  let page = 0;
+  let totalLoaded = 0;
+  let expandedId = null;
+
+  // ── Load stats ─────────────────────────────────────────────────────────────
+  async function loadStats() {
+    try {
+      const res = await fetch(`${API}/interactions/stats`);
+      if (!res.ok) return;
+      const s = await res.json();
+
+      document.getElementById('sTotalQueries').textContent = s.total_queries ?? '—';
+      document.getElementById('sAvgLove').textContent = s.avg_love_score ?? '—';
+      document.getElementById('sGradeA').textContent = s.grade_a_count ?? '—';
+      const pct = s.total_queries > 0
+        ? Math.round((s.grade_a_count / s.total_queries) * 100) + '% of queries'
+        : '';
+      document.getElementById('sGradeAPct').textContent = pct;
+      document.getElementById('sLastQuery').textContent =
+        s.last_query ? formatDate(s.last_query, true) : '—';
+
+      // Top patterns
+      if (s.top_patterns && s.top_patterns.length > 0) {
+        document.getElementById('topPatterns').style.display = 'flex';
+        document.getElementById('topPatternChips').innerHTML =
+          s.top_patterns.map(p =>
+            `<span class="pattern-chip">${esc(p.pattern)}<span class="count">×${p.uses}</span></span>`
+          ).join('');
+      }
+    } catch (e) {
+      console.warn('Stats failed:', e);
+    }
+  }
+
+  // ── Load interactions ──────────────────────────────────────────────────────
+  async function loadInteractions() {
+    const limit = parseInt(document.getElementById('limitSelect').value);
+    const offset = page * limit;
+
+    document.getElementById('tableBody').innerHTML =
+      `<tr><td colspan="7" class="table-msg"><span class="spinner"></span>Loading…</td></tr>`;
+
+    try {
+      const res = await fetch(`${API}/interactions?limit=${limit + 1}&offset=${offset}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rows = await res.json();
+
+      const hasMore = rows.length > limit;
+      const data = hasMore ? rows.slice(0, limit) : rows;
+      totalLoaded = data.length;
+
+      document.getElementById('resultCount').textContent =
+        `Showing ${offset + 1}–${offset + data.length}`;
+      document.getElementById('pageInfo').textContent = `Page ${page + 1}`;
+      document.getElementById('prevBtn').disabled = page === 0;
+      document.getElementById('nextBtn').disabled = !hasMore;
+
+      if (data.length === 0) {
+        document.getElementById('tableBody').innerHTML =
+          `<tr><td colspan="7" class="table-msg">No queries yet — share the interpreter link!</td></tr>`;
+        return;
+      }
+
+      document.getElementById('tableBody').innerHTML = data.map((row, i) => {
+        const patterns = (row.patterns_used || [])
+          .map(p => `<span class="pattern-tag">${esc(p)}</span>`).join(' ');
+
+        const score = row.love_score ?? '—';
+        const highScore = typeof score === 'number' && score >= 8;
+        const grade = row.quality_grade || '—';
+
+        return `
+          <tr onclick="toggleExpand(${row.id})" id="row-${row.id}">
+            <td style="color:var(--text-light);font-size:0.8rem">${offset + i + 1}</td>
+            <td class="td-query">${esc(row.user_query)}</td>
+            <td class="td-patterns">${patterns || '<span style="color:var(--text-light);font-style:italic;font-size:0.8rem">none</span>'}</td>
+            <td><span class="love-pill ${highScore ? 'high' : ''}">♡ ${score}</span></td>
+            <td><span class="grade-badge grade-${grade}">${grade}</span></td>
+            <td class="td-user">${esc(row.user_name || 'guest')}</td>
+            <td class="td-date">${formatDate(row.created_at)}</td>
+          </tr>
+          <tr class="expand-row" id="expand-${row.id}" style="display:none">
+            <td colspan="7">
+              <div class="expand-content">
+                <div class="expand-label">Full interpretation</div>
+                <div class="expand-text">${esc(row.interpretation || '—')}</div>
+              </div>
+            </td>
+          </tr>`;
+      }).join('');
+
+    } catch (e) {
+      document.getElementById('tableBody').innerHTML =
+        `<tr><td colspan="7" class="table-msg" style="color:var(--red)">Error: ${esc(e.message)}</td></tr>`;
+    }
+  }
+
+  function toggleExpand(id) {
+    const expandRow = document.getElementById(`expand-${id}`);
+    const dataRow = document.getElementById(`row-${id}`);
+    if (!expandRow) return;
+
+    const isOpen = expandRow.style.display !== 'none';
+
+    // Close any open row
+    if (expandedId && expandedId !== id) {
+      document.getElementById(`expand-${expandedId}`).style.display = 'none';
+      const prev = document.getElementById(`row-${expandedId}`);
+      if (prev) prev.classList.remove('expanded');
+    }
+
+    expandRow.style.display = isOpen ? 'none' : 'table-row';
+    dataRow.classList.toggle('expanded', !isOpen);
+    expandedId = isOpen ? null : id;
+  }
+
+  function prevPage() { if (page > 0) { page--; expandedId = null; loadInteractions(); } }
+  function nextPage() { page++; expandedId = null; loadInteractions(); }
+  function reload() { page = 0; expandedId = null; loadInteractions(); }
+
+  function formatDate(iso, short = false) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    if (short) return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+
+  function esc(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // Init
+  loadStats();
+  loadInteractions();
+</script>
+
+</body>
+</html>
